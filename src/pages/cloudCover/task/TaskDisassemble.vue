@@ -1,0 +1,288 @@
+<template>
+	<div class="task_header">
+		<div class="location-update-list analysis-table-card" ref="tableCardRef">
+			<div class="analysis-table-head">
+				<div class="analysis-title">拆解任务</div>
+				<div class="analysis-subtitle">任务完成后可查看拆解结果</div>
+			</div>
+			<el-table class="location-update-list-table analysis-table" :data="tableData[current_sub].data" border
+				@selection-change="selectL"
+				tooltip-effect="dark" :row-class-name="tableRowClassName"
+				style="width: 100%;" :height="tableHeight">
+				<el-table-column type="selection" width="55">
+				</el-table-column>
+				<el-table-column prop="id" label="任务ID" width="100" align='center'>
+				</el-table-column>
+				<el-table-column prop="execution_status" label="状态" width="100" align='center'>
+					<template #default="scope">
+						<el-tag class="status-tag" :class="getStatusClass(scope.row.execution_status)" effect="dark">
+							{{ scope.row.execution_status || '-' }}
+						</el-tag>
+					</template>
+				</el-table-column>
+				<el-table-column prop="task_type" label="任务类型" width="120" align='center'>
+				</el-table-column>
+				<el-table-column prop="final_number" label="完成量" width="120" align='center'>
+				</el-table-column>
+				<el-table-column prop="task_create_time" label="任务创建时间" align='center'>
+				</el-table-column>
+				<el-table-column prop="start_time" label="任务开始时间" width="175" align='center'>
+				</el-table-column>
+				<el-table-column prop="end_time" label="任务结束时间" width="175" align='center'>
+				</el-table-column>
+				<!-- <el-table-column prop="link_record" label="查看导出数据" align='center'>
+				</el-table-column> -->
+				<el-table-column label="操作" width="120" align='center'>
+					<template #default="scope">
+						<el-button class="result-btn" type="success" size="small"
+							@click.prevent="deleteRow(scope.$index)">查看</el-button>
+					</template>
+				</el-table-column>
+				<template #empty>
+					<div class="table-empty">
+						<div class="empty-title">暂无拆解任务</div>
+						<div class="empty-subtitle">可在素材管理中发起“选中前往拆解”</div>
+					</div>
+				</template>
+			</el-table>
+			<!-- <el-empty description="暂无数据" v-else /> -->
+		</div>
+	</div>
+</template>
+
+<script lang="ts" setup>
+	import { ref, computed, onMounted, onUnmounted } from 'vue'
+	import { useTaskStore } from '@/store/cloudCover/task'
+	import { storeToRefs } from 'pinia'
+	import { Delete } from '@element-plus/icons-vue'
+	
+	
+	const taskStore = useTaskStore()
+	const { current_sub, pagesizes, tableData, all_condition_template, is_show_loading, select_condition } = storeToRefs(taskStore)
+	const tableCardRef = ref<HTMLElement | null>(null)
+	const tableHeight = ref(420)
+
+	const updateTableHeight = () => {
+		if (!tableCardRef.value) {
+			tableHeight.value = Math.max(260, window.innerHeight - 460)
+			return
+		}
+		const cardTop = tableCardRef.value.getBoundingClientRect().top
+		const reserveBottom = 190
+		tableHeight.value = Math.max(260, window.innerHeight - cardTop - reserveBottom)
+	}
+	const is_select_condition_css = computed(() => {
+		for (let key in all_condition_template.value[current_sub.value]) {
+			let cc = all_condition_template.value[current_sub.value][key]
+			if ("select_value" in cc) {
+				if (cc.select_value != null && cc.select_value.trim() !== '') {
+					return "margin-right: 16px;background-color: rgb(255, 153, 133);border:0;"
+				}
+			}
+			else if (cc.values !== null && cc.values) {
+				if (typeof cc.values == "string" && cc.values.trim() !== '') {
+					return "margin-right: 16px;background-color: rgb(255, 153, 133);border:0;"
+				}
+				else if (cc.values) {
+					return "margin-right: 16px;background-color: rgb(255, 153, 133);border:0;"
+				}
+			}
+		}
+		return "margin-right: 16px;background-color: rgb(63, 215, 141);"
+	})
+	
+	onMounted(()=> {
+		current_sub.value = "拆解"
+		pagesizes.value[current_sub.value].task_select_list.value = []
+		requestAnimationFrame(() => updateTableHeight())
+		window.addEventListener('resize', updateTableHeight)
+	})
+
+	onUnmounted(() => {
+		window.removeEventListener('resize', updateTableHeight)
+	})
+	
+	const selectL = (selection, row) => {
+		pagesizes.value[current_sub.value].task_select_list.value = selection.map(item => item.id)
+	}
+	
+	const showPopover = ref(false)
+	const togglePopover = () => {
+		showPopover.value = !showPopover.value;
+	};
+
+	const condition_template = computed(() => {
+		return all_condition_template.value[current_sub.value]
+	})
+
+	const getStatusClass = (status: string) => {
+		if (status === '完成') return 'status-success'
+		if (status === '进行中' || status === '执行中') return 'status-processing'
+		if (status === '待处理') return 'status-pending'
+		return 'status-default'
+	}
+
+	const searchBtn = () => {
+		console.log("搜索按钮")
+	}
+	
+	const tableRowClassName = ({ row, rowIndex }) => {
+	      if (row.execution_status == "进行中") { // 替换 yourCondition 为你的条件
+	        return 'padding_table';
+	      }else if (row.execution_status == "完成") {
+			  return 'success_table';
+		  }else if (row.execution_status == "待处理") {
+			  return 'wait_table'
+		  }
+	      return '';
+	    }
+</script>
+
+<style scoped>
+	.material_condition {
+		background-color: rgb(63, 215, 141);
+	}
+
+	.tools {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.tools :deep() .el-button {
+		margin: 0 !important;
+		margin-right: 10px !important;
+		background-color: rgb(63, 215, 141);
+	}
+
+	.tools,
+	.location-update-list {
+		margin: 20px 14px;
+	}
+
+	.analysis-table-card {
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 14px;
+		background: linear-gradient(180deg, rgba(37, 37, 40, 0.98) 0%, rgba(30, 30, 33, 0.98) 100%);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+		padding: 12px 12px 8px;
+	}
+
+	.analysis-table-head {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 6px 4px 12px;
+	}
+
+	.analysis-title {
+		color: rgba(255, 255, 255, 0.92);
+		font-size: 16px;
+		font-weight: 600;
+		letter-spacing: 0.3px;
+	}
+
+	.analysis-subtitle {
+		color: rgba(255, 255, 255, 0.55);
+		font-size: 12px;
+	}
+	
+	.location-update-list :deep() .analysis-table {
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 10px;
+		overflow: hidden;
+		--el-bg-color: #1e1f24;
+		--el-table-bg-color: #1e1f24;
+		--el-table-tr-bg-color: #1e1f24;
+		--el-table-row-hover-bg-color: #2a3630;
+		--el-table-current-row-bg-color: #304137;
+		--el-fill-color-lighter: #2a3630;
+	}
+	
+	.location-update-list :deep() .analysis-table::before {
+		display: none;
+	}
+	
+	.location-update-list :deep() .analysis-table th {
+		background: linear-gradient(180deg, rgba(55, 58, 66, 0.95) 0%, rgba(45, 48, 56, 0.95) 100%) !important;
+		color: rgba(255, 255, 255, 0.9) !important;
+		font-weight: 600;
+		border-color: rgba(255, 255, 255, 0.12) !important;
+	}
+
+	.location-update-list :deep() .analysis-table td {
+		background-color: rgba(30, 31, 36, 0.95) !important;
+		color: rgba(255, 255, 255, 0.84) !important;
+		border-color: rgba(255, 255, 255, 0.08) !important;
+	}
+	
+	.location-update-list :deep() .analysis-table .el-table__body tr:hover > td.el-table__cell {
+		background-color: #2a3630 !important;
+		color: rgba(255, 255, 255, 0.92) !important;
+	}
+	
+	.location-update-list :deep() .analysis-table .el-table__body-wrapper {
+		background-color: rgba(30, 31, 36, 0.95) !important;
+	}
+
+	.location-update-list :deep() .analysis-table .el-table__inner-wrapper::before {
+		background-color: rgba(255, 255, 255, 0.08) !important;
+	}
+
+	.location-update-list :deep() .el-loading-mask {
+		background-color: rgba(20, 21, 24, 0.72);
+		backdrop-filter: blur(2px);
+	}
+
+	.location-update-list :deep() .result-btn {
+		border-radius: 8px;
+		font-weight: 500;
+		border: none;
+		background: linear-gradient(135deg, #34c97a 0%, #25b56a 100%);
+		box-shadow: 0 4px 10px rgba(34, 197, 94, 0.25);
+	}
+
+	.location-update-list :deep() .status-tag {
+		min-width: 68px;
+		border: none;
+		border-radius: 999px;
+		font-size: 12px;
+		font-weight: 600;
+		padding: 2px 10px;
+	}
+
+	.location-update-list :deep() .status-success {
+		background: rgba(34, 197, 94, 0.16);
+		color: #7cf4aa;
+	}
+
+	.location-update-list :deep() .status-processing {
+		background: rgba(59, 130, 246, 0.16);
+		color: #87b8ff;
+	}
+
+	.location-update-list :deep() .status-pending {
+		background: rgba(245, 158, 11, 0.16);
+		color: #ffd28a;
+	}
+
+	.location-update-list :deep() .status-default {
+		background: rgba(148, 163, 184, 0.18);
+		color: #d7dee8;
+	}
+
+	.table-empty {
+		padding: 36px 0;
+	}
+
+	.empty-title {
+		color: rgba(255, 255, 255, 0.84);
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.empty-subtitle {
+		color: rgba(255, 255, 255, 0.5);
+		font-size: 12px;
+		margin-top: 6px;
+	}
+</style>

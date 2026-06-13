@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#34c97a",
+                        "background-light": "#1e1f24",
+                        "background-dark": "#1e1f24",
+                        "surface-dark": "#2a2b30",
+                        "border-dark": "#3f4049",
+                        "text-main": "#e4e4e4",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }</script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-[#1e1f24] text-[#e4e4e4] font-display transition-colors duration-300">
+<div class="min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-[#1e1f24]/80 backdrop-blur-md border-b border-[#3f4049] px-4 lg:px-10 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<a class="flex items-center justify-center p-2 rounded-lg hover:bg-[#2a2b30] transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</span>
+</a>
+<div class="flex flex-col">
+<h2 class="text-sm font-medium text-slate-400">视频脚本详情</h2>
+<h1 class="text-lg font-bold leading-tight tracking-tight">《Video ID-01 生产力技巧》</h1>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-7xl mx-auto w-full p-4 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Content: Metadata & Table -->
+<div class="flex flex-col gap-8 lg:col-span-12">
+<!-- Metadata Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-[#2a2b30] p-4 rounded-xl border border-[#3f4049]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="text-sm text-slate-400">视频核心定位/类型/目的/套路</span>
+</div>
+<p class="font-bold text-base">职场效率 | 干货类 | 建立人设 | 痛点+方案</p>
+</div>
+<div class="bg-[#2a2b30] p-4 rounded-xl border border-[#3f4049]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">campaign</span>
+<span class="text-sm text-slate-400">发布平台</span>
+</div>
+<p class="text-xl font-bold">TikTok / 抖音</p>
+</div>
+<div class="bg-[#2a2b30] p-4 rounded-xl border border-[#3f4049]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="text-sm text-slate-400">目标受众</span>
+</div>
+<p class="text-xl font-bold">职场新人 / 效率达人</p>
+</div>
+</div>
+<!-- Script Table -->
+<div class="bg-[#2a2b30] p-6 rounded-xl border border-[#3f4049] mb-8">
+<h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+        视频爆款因素总结
+    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">hook</span>
+<span class="font-bold">强力钩子设计</span>
+</div>
+<p class="text-xs text-slate-400">开场5秒通过强烈的视觉对比和痛点提问，极大地提高了完播率。</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-bold">情绪价值共鸣</span>
+</div>
+<p class="text-xs text-slate-400">直击职场新人“忙而无功”的焦虑，提供切实可行的解决方案。</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">pace</span>
+<span class="font-bold">快节奏剪辑</span>
+</div>
+<p class="text-xs text-slate-400">核心干货部分采用快动作演示，保持观众注意力，避免枯燥。</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">touch_app</span>
+<span class="font-bold">清晰的转化逻辑</span>
+</div>
+<p class="text-xs text-slate-400">结尾通过“关注我”明确引导，将流量转化为粉丝，逻辑闭环。</p>
+</div>
+</div>
+</div><div class="bg-[#2a2b30] rounded-xl border border-[#3f4049] overflow-hidden">
+<div class="px-6 py-4 border-b border-[#3f4049] bg-white/5">
+<h3 class="font-bold text-lg">详细分镜脚本</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-[#3f4049]"><th class="px-6 py-4 w-16">分镜</th><th class="px-6 py-4">镜头</th><th class="px-6 py-4 w-24 text-center">时长占比</th><th class="px-6 py-4">字幕文案</th><th class="px-6 py-4">画面描述</th></tr>
+</thead>
+<tbody class="divide-y divide-[#3f4049]">
+<tr class="hover:bg-white/5 transition-colors"><td class="px-6 py-6 align-top font-bold text-primary"><div class="flex flex-col items-center gap-1"><span>01</span><span class="px-1.5 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] whitespace-nowrap font-medium">高频分镜</span></div></td><td class="px-6 py-6 align-top"><span class="text-xs font-bold text-primary">[开场钩子] 桌面凌乱对比</span></td><td class="px-6 py-6 align-top text-center text-sm">5%</td><td class="px-6 py-6 align-top"><div class="flex flex-col gap-2"><p class="text-sm text-slate-400">字幕：每天忙到飞起？</p><p class="text-sm">“你是不是也觉得每天忙到飞起，却什么都没干成？其实你只需要这3个技巧。”</p></div></td><td class="px-6 py-6 align-top"><p class="text-sm">近景，博主指着杂乱的桌面，随后一闪而过变成整洁的桌面。背景有轻微的电流音效。</p></td></tr>
+<tr class="hover:bg-white/5 transition-colors"><td class="px-6 py-6 align-top font-bold text-primary"><div class="flex flex-col items-center gap-1"><span>02</span><span class="px-1.5 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] whitespace-nowrap font-medium">高频分镜</span></div></td><td class="px-6 py-6 align-top"><span class="text-xs font-bold text-primary">[核心干货] 任务管理演示</span></td><td class="px-6 py-6 align-top text-center text-sm">50%</td><td class="px-6 py-6 align-top"><div class="flex flex-col gap-2"><p class="text-sm text-slate-400">字幕：拒绝碎片化任务</p><p class="text-sm">“第一步：拒绝碎片化任务。把所有待办放进这个系统，只保留前三个最重要的。”</p></div></td><td class="px-6 py-6 align-top"><p class="text-sm">第一人称视角，快速演示使用 Notion 或 Trello 设置“任务优先级”的操作画面。</p></td></tr>
+<tr class="hover:bg-white/5 transition-colors"><td class="px-6 py-6 align-top font-bold text-primary">03</td><td class="px-6 py-6 align-top"><span class="text-xs font-bold text-primary">[沉浸体验] 专注模式开启</span></td><td class="px-6 py-6 align-top text-center text-sm">30%</td><td class="px-6 py-6 align-top"><div class="flex flex-col gap-2"><p class="text-sm text-slate-400">字幕：设定专注窗口</p><p class="text-sm">“第二步：设定专注窗口。屏蔽所有通知，给自己 25 分钟的深度工作时间。”</p></div></td><td class="px-6 py-6 align-top"><p class="text-sm">博主戴上降噪耳机，手机开启“专注模式”的特写动画，背景音转为轻柔的Lo-fi音乐。</p></td></tr>
+<tr class="hover:bg-white/5 transition-colors"><td class="px-6 py-6 align-top font-bold text-primary">04</td><td class="px-6 py-6 align-top"><span class="text-xs font-bold text-primary">[收尾转化] 引导关注</span></td><td class="px-6 py-6 align-top text-center text-sm">15%</td><td class="px-6 py-6 align-top"><div class="flex flex-col gap-2"><p class="text-sm text-slate-400">字幕：关注我，拆解秘诀</p><p class="text-sm">“第三步其实最简单，就是现在关注我. 每天为你拆解一个高效生产力秘诀。”</p></div></td><td class="px-6 py-6 align-top"><p class="text-sm">中景，博主对着镜头微笑并做出点赞手势，屏幕右侧弹出关注按钮提醒。</p></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Analysis -->
+</main>
+<!-- Footer Mobile Actions -->
+<div class="lg:hidden sticky bottom-0 left-0 right-0 p-4 bg-[#1e1f24] border-t border-[#3f4049] flex gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold rounded-xl border border-[#3f4049] bg-[#2a2b30]">
+<span class="material-symbols-outlined text-lg">description</span>
+<span>导出</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-primary rounded-xl">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+<span>使用脚本</span>
+</button><button class="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-primary rounded-xl flex-1">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+<span>复制脚本</span>
+</button>
+</div>
+</div>
+</body></html>

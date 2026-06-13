@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#34c97a",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1e1f24",
+                        "text-main": "#e4e4e4",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>使用脚本生成视频</title>
+</head>
+<body class="bg-background-dark text-text-main font-display min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-2 rounded-lg hover:bg-primary/10 transition-colors text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-primary">使用脚本生成视频</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-primary/60">AI 智能模式已开启</span>
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+</header>
+<main class="flex-1 max-w-4xl mx-auto w-full p-6 space-y-8">
+<section class="bg-primary/5 border border-primary/20 rounded-xl p-5">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-wider text-primary/60 font-semibold">当前关联脚本</span>
+<h2 class="text-lg font-bold text-primary">智能科技产品年度回顾与评测</h2>
+<p class="text-sm text-primary/40">系统将根据此脚本逻辑自动匹配转场与配乐</p>
+</div>
+<button class="ml-auto flex items-center gap-1 text-sm text-primary hover:underline">
+                    更换脚本
+                    <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-lg font-semibold flex items-center gap-2">上传产品图片</h3>
+<span class="text-xs text-primary/40">支持 JPG, PNG 格式</span>
+</div>
+<div class="space-y-4">
+<div class="bg-primary/10 border border-primary/20 rounded-lg py-3 px-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<p class="text-sm font-medium text-primary/90">请为每个产品上传以下类别的图片（支持多产品并行处理）：鞋子、包包、连衣裙</p>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-none px-4 py-2 rounded-lg bg-primary text-background-dark font-bold text-sm transition-all shadow-[0_0_15px_rgba(52,201,122,0.2)]">
+    产品 1
+  </button>
+<button class="flex-none px-4 py-2 rounded-lg bg-primary/5 border border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 transition-all text-sm font-medium">
+    产品 2
+  </button>
+<button class="flex-none px-4 py-2 rounded-lg bg-primary/5 border border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 transition-all text-sm font-medium">
+    产品 3
+  </button>
+<button class="flex-none px-4 py-2 rounded-lg bg-primary/5 border border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 transition-all text-sm font-medium">
+    产品 4
+  </button>
+<button class="flex-none px-4 py-2 rounded-lg bg-primary/5 border border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 transition-all text-sm font-medium">
+    产品 5
+  </button>
+<button class="flex-none size-9 rounded-lg border border-dashed border-primary/40 flex items-center justify-center text-primary/40 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div><div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<!-- 1. 正面图 (Required) -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group relative">
+<div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold border border-red-500/30">必选</div>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">正面图</span>
+</div>
+<!-- 2. 背面图 (Required) -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group relative">
+<div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold border border-red-500/30">必选</div>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">背面图</span>
+</div>
+<!-- 3. 侧面图 (Required) -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group relative">
+<div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-bold border border-red-500/30">必选</div>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">侧面图</span>
+</div>
+<!-- 4. 细节图 1 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">细节图 1</span>
+</div>
+<!-- 5. 细节图 2 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">细节图 2</span>
+</div>
+<!-- 6. 底部图 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">底部图</span>
+</div>
+<!-- 7. 顶部图 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">顶部图</span>
+</div>
+<!-- 8. 使用场景图 1 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">使用场景图 1</span>
+</div>
+<!-- 9. 使用场景图 2 -->
+<div class="aspect-square rounded-xl border-2 border-dashed border-primary/20 bg-primary/5 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors text-3xl">add_a_photo</span>
+<span class="text-sm font-medium text-text-main/80">使用场景图 2</span>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="text-lg font-semibold px-2">视频设置</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Item 1: Background Music -->
+<div class="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-center justify-between h-[72px]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">music_note</span>
+<span class="text-sm font-medium">背景音乐/口播自动匹配</span>
+</div>
+<input checked="" class="rounded text-primary focus:ring-primary bg-background-dark border-primary/30 size-5" type="checkbox"/>
+</div>
+<!-- Item 2: Distribution Region -->
+<div class="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-center justify-between h-[72px]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">public</span>
+<span class="text-sm font-medium">发布地区</span>
+</div>
+<select class="w-24 bg-background-dark border-primary/30 rounded-lg text-sm text-primary focus:ring-primary focus:border-primary py-1.5 px-3 h-10 outline-none cursor-pointer">
+<option disabled="" selected="" value="">如：中国</option>
+<option value="china">中国</option>
+<option value="global">全球</option>
+<option value="north-america">北美</option>
+<option value="europe">欧洲</option>
+<option value="southeast-asia">东南亚</option>
+</select>
+</div>
+<!-- Item 3: Final Video ID (Moved from Footer) -->
+<div class="p-4 rounded-xl bg-primary/5 border border-primary/10 flex flex-col justify-center h-[72px]">
+<label class="text-[10px] uppercase tracking-widest text-primary/60 font-semibold px-1 mb-1" for="video-id-settings">成片视频标识</label>
+<input class="bg-background-dark border border-primary/30 rounded-lg text-sm text-text-main focus:ring-primary focus:border-primary px-3 py-1.5 w-full h-8 outline-none placeholder:text-primary/20" id="video-id-settings" placeholder="请输入视频名称或标识" type="text"/>
+</div>
+</div>
+</section>
+</main>
+<footer class="sticky bottom-0 bg-background-dark/95 border-t border-primary/20 p-6 backdrop-blur-xl">
+<div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6"><div class="flex-1 flex flex-col items-center sm:items-start">
+<span class="text-xs text-primary/60 font-medium">预计耗时: 3-5 分钟</span>
+<span class="text-sm text-primary/40">AI 将根据分镜 ID 自动提取并合成最精彩的片段</span>
+</div>
+<div class="w-full sm:w-64 p-3 rounded-xl bg-primary/5 border border-primary/10 flex items-center gap-3 h-[72px]">
+<label class="uppercase tracking-widest text-primary/60 font-semibold shrink-0 text-base" for="model-select">模型</label>
+<select class="bg-background-dark border border-primary/30 rounded-lg text-sm text-text-main focus:ring-primary focus:border-primary px-3 py-1.5 flex-1 h-10 outline-none cursor-pointer" id="model-select">
+<option disabled="" selected="" value="">选择生成模型</option>
+<option value="general">通用模型</option>
+<option value="high-quality">高质量模型</option>
+<option value="fast">快速预览模型</option>
+</select>
+</div><button class="w-full sm:w-auto px-6 py-4 border border-primary/40 text-primary font-bold rounded-xl flex items-center justify-center gap-3 hover:bg-primary/10 transition-all" id="preview-script-btn" onclick="document.getElementById('preview-modal').classList.remove('hidden')"><span class="material-symbols-outlined">visibility</span>
+    预览成片脚本内容</button><button class="w-full sm:w-auto px-10 py-4 bg-primary text-background-dark font-bold rounded-xl flex items-center justify-center gap-3 hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(52,201,122,0.3)]">
+<span class="material-symbols-outlined">rocket_launch</span>
+                立即生成成片
+            </button></div>
+</footer>
+<!-- Preview Script Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden" id="preview-modal">
+<div class="bg-background-dark border border-primary/20 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-primary/10 flex items-center justify-between">
+<h3 class="text-lg font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined">edit_note</span>预览成片脚本内容</h3>
+<button class="text-primary/40 hover:text-primary transition-colors" onclick="document.getElementById('preview-modal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div class="space-y-2">
+<label class="text-sm font-medium text-text-main/80 flex items-center gap-2">脚本生成内容</label>
+<textarea class="w-full h-40 bg-primary/5 border border-primary/20 rounded-xl p-4 text-sm text-text-main placeholder:text-primary/20 focus:ring-primary focus:border-primary outline-none resize-none" placeholder="输入您的脚本生成提示词，以优化视频脚本内容..."></textarea>
+<p class="text-[10px] text-primary/40">提示：更改提示词会重新生成脚本逻辑，请谨慎修改。</p>
+</div>
+</div>
+<div class="p-6 bg-primary/5 flex items-center justify-end gap-3">
+<button class="px-6 py-2 rounded-lg text-sm font-medium text-primary hover:bg-primary/10 transition-colors" onclick="document.getElementById('preview-modal').classList.add('hidden')">
+                取消
+            </button>
+<button class="px-6 py-2 rounded-lg text-sm font-bold bg-primary text-background-dark hover:opacity-90 transition-all">保存脚本</button>
+</div>
+</div>
+</div></body></html>

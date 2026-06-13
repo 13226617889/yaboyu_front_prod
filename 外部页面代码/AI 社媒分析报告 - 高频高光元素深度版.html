@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Social Media Analysis Report</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1e1f24;
+      color: #e4e4e4;
+    }
+  </style>
+<style data-purpose="component-styling">
+    .report-border {
+      border: 1px solid rgba(228, 228, 228, 0.1);
+    }
+    .accent-text {
+      color: #34c97a;
+    }
+    .accent-bg {
+      background-color: #34c97a;
+    }
+    .hover-row:hover {
+      background-color: rgba(52, 201, 122, 0.05);
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head>
+<body class="antialiased p-4 md:p-8">
+<!-- BEGIN: MainContainer -->
+<main class="max-w-6xl mx-auto space-y-8">
+<!-- BEGIN: HeaderSection -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-gray-800" data-purpose="report-header">
+<div class="space-y-2">
+<h1 class="text-4xl font-bold tracking-tight accent-text">AI 社媒分析报告</h1>
+<p class="text-gray-400 font-medium">生成日期: <span class="text-gray-200">2023年10月24日</span></p>
+</div>
+<!-- Summary Statistics Grid -->
+<div class="flex flex-row items-end gap-4" data-purpose="summary-stats"><div class="flex flex-col gap-1.5">
+<label class="text-xs uppercase tracking-wider text-gray-500">选择视频定位/分类</label>
+<div class="relative">
+<select class="appearance-none w-full px-4 py-3 bg-[#25262b] report-border rounded-lg text-sm font-medium text-gray-200 focus:outline-none focus:border-[#34c97a] cursor-pointer transition-colors pr-10">
+<option value="industry">行业干货类</option>
+<option value="lifestyle">生活方式类</option>
+<option value="review">产品评测类</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-400">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 report-border rounded-lg bg-[#25262b] flex-shrink-0">
+<p class="text-xs uppercase tracking-wider text-gray-500 mb-1">视频总数</p>
+<p class="text-2xl font-bold">12</p>
+</div>
+</div>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: SummaryInsights -->
+<section class="report-border rounded-xl bg-[#25262b] p-6 shadow-xl space-y-8" data-purpose="high-frequency-elements">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 accent-bg rounded-lg bg-opacity-20">
+<span class="material-symbols-outlined accent-text">analytics</span>
+</div>
+<h2 class="text-2xl font-semibold accent-text">高频高光元素</h2>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto border border-gray-800 rounded-lg">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-[#1e1f24] text-gray-500 uppercase tracking-wider">
+<th class="px-4 py-3 font-semibold border-b border-gray-800">优先级（出现次数）</th>
+<th class="px-4 py-3 font-semibold border-b border-gray-800">高频元素类型</th>
+<th class="px-4 py-3 font-semibold border-b border-gray-800">统计类型（视频类型）</th>
+<th class="px-4 py-3 font-semibold border-b border-gray-800">具体内容（类型）</th>
+<th class="px-4 py-3 font-semibold border-b border-gray-800">片段内容（案例）</th>
+<th class="px-4 py-3 font-semibold border-b border-gray-800">文案案例参考</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-800">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-4"><span class="px-2 py-0.5 rounded bg-[#34c97a]/10 accent-text font-bold">TOP 1 (18次)</span></td>
+<td class="px-4 py-4 text-gray-300">视觉钩子 (Visual Hook)</td>
+<td class="px-4 py-4 text-gray-400">行业干货 / 知识</td>
+<td class="px-4 py-4 text-gray-300 font-medium">悬念设置</td>
+<td class="px-4 py-4 text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">smart_display</span>
+            快速剪辑/对比
+          </td>
+<td class="px-4 py-4 text-gray-400 italic">"为什么 99% 的人都在错误的领域努力..."</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-4"><span class="px-2 py-0.5 rounded bg-gray-800 text-gray-400 font-bold">TOP 2 (12次)</span></td>
+<td class="px-4 py-4 text-gray-300">认知反差</td>
+<td class="px-4 py-4 text-gray-400">生活方式 / 职场</td>
+<td class="px-4 py-4 text-gray-300 font-medium">否定钩子</td>
+<td class="px-4 py-4 text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">smart_display</span>
+            道具引导/手绘
+          </td>
+<td class="px-4 py-4 text-gray-400 italic">"如果你还在这样做，那你真的落后了..."</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Tag Cloud Section -->
+<div class="space-y-3">
+<h3 class="text-sm font-bold uppercase tracking-widest text-gray-500 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">label</span>
+      关联元素（补充）
+    </h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 bg-[#1e1f24] border border-gray-800 rounded-full text-xs text-gray-300 hover:border-[#34c97a]/50 transition-colors cursor-default">动态进度条</span>
+<span class="px-3 py-1.5 bg-[#1e1f24] border border-gray-800 rounded-full text-xs text-gray-300 hover:border-[#34c97a]/50 transition-colors cursor-default">评论区互动诱导</span>
+<span class="px-3 py-1.5 bg-[#1e1f24] border border-gray-800 rounded-full text-xs text-gray-300 hover:border-[#34c97a]/50 transition-colors cursor-default">特定音效(Ding)</span>
+<span class="px-3 py-1.5 bg-[#1e1f24] border border-gray-800 rounded-full text-xs text-gray-300 hover:border-[#34c97a]/50 transition-colors cursor-default">核心结论贴纸</span>
+<span class="px-3 py-1.5 bg-[#1e1f24] border border-gray-800 rounded-full text-xs text-gray-300 hover:border-[#34c97a]/50 transition-colors cursor-default">BGM节点卡点</span>
+</div>
+</div>
+<!-- Summary Text Block -->
+<div class="p-4 rounded-lg bg-[#34c97a]/5 border-l-4 border-[#34c97a]">
+<h3 class="text-sm font-bold accent-text mb-2 uppercase tracking-tight">高频高光总结</h3>
+<p class="text-sm text-gray-300 leading-relaxed">
+      分析结果显示，爆款视频的成功高度依赖于前3秒的“视觉钩子”与“认知反差”的结合。通过高频次的悬念设置配合特定的音效反馈（如Ding声），能显著提升用户的平均停留时长。建议在制作脚本时，优先嵌入已验证的文案结构，并辅以动态进度条以降低用户的认知负担。
+    </p>
+</div>
+</section><section class="mt-8" data-purpose="summary-recommended-scripts">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-semibold accent-text">总结推荐脚本</h2>
+</div>
+<div class="overflow-x-auto report-border rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#25262b] text-gray-400 uppercase text-xs tracking-wider">
+<th class="px-6 py-4 font-semibold border-b border-gray-800">视频标识</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800">视频封面</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800">核心钩子</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800">推荐指数</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-800">
+<!-- Recommended Row 1 -->
+<tr class="hover-row transition-colors">
+<td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">[推荐] 行业干货类</td>
+<td class="px-6 py-5 font-medium">
+<div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700">
+<img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPbeOpXSjxTqpTz-wOWp58wRzkgPwkMUyoVL5Z0-VUJm4b9DAfUDaEDIVCMeZaDMMIU4__ItvPMjfFaSOuWW7UzT3q95bwTA0h6Wan1RkJHsr-1RNYiOuwpTCjRXrcMTqlNU8Tm8FAd69ZykHiL6YSEfD-V--ITTvftM6eJ342J8jmeZbVJIInNYTMj29CkOp9njgXBQCEvIlCChv7g-wv4kyJiNVVgR8bzfFSikjGsjJ6osCtq9ia2V86bDO7yysQry9E4xDEjsQU"/>
+</div>
+</td>
+<td class="px-6 py-5 text-gray-400 italic">“为什么 99% 的人都在错误的领域努力...”</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-0.5 accent-text">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+<!-- Recommended Row 2 -->
+<tr class="hover-row transition-colors">
+<td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">[推荐] 生活方式类</td>
+<td class="px-6 py-5 font-medium">
+<div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700">
+<img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0BHxPYwUR7FWdY3n38Xs3KVmzptfaAF7qIuc2FsPlQH5Kpix8_0qNgRbTx-9LFrBOa4oingF-M_wu84gA9BMWTznWTbZIfCj4Eo53MpLE6DoLlwS2IgDg8BCQTG1Qwz7WwVTGXiABkIaSLoz5S7y7m4K_0bsEr5BWjX3iQ08CqwP1_14psovWORZP-fK5HgcVX-tqlj_3Bmu0QvunH3BeuZs8_bemFfnrVnBxL-ryc8WLj1oEmu_ijx7jGuj73luKKnyvPmcOojB6"/>
+</div>
+</td>
+<td class="px-6 py-5 text-gray-400 italic">“这就是我如何在 30 天内彻底改变生活习惯的。”</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-0.5 accent-text">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star_half</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: SummaryInsights -->
+<!-- BEGIN: VideoAnalysisList -->
+<section data-purpose="video-scripts-table-container">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-semibold">分析视频脚本</h2>
+<span class="text-xs text-gray-500 uppercase">显示 12 条结果中的 5 条</span>
+</div>
+<div class="overflow-x-auto report-border rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#25262b] text-gray-400 uppercase text-xs tracking-wider"><th class="px-6 py-4 font-semibold border-b border-gray-800">视频标识</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800">视频封面</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800">核心钩子</th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800"><div class="flex items-center gap-1.5 cursor-pointer hover:text-gray-200 transition-colors"><span>推荐指数</span><div class="flex flex-col -space-y-2.5 opacity-50"><span class="material-symbols-outlined text-[14px]">arrow_drop_up</span><span class="material-symbols-outlined text-[14px]">arrow_drop_down</span></div></div></th>
+<th class="px-6 py-4 font-semibold border-b border-gray-800 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-800">
+<!-- Row 1 -->
+<tr class="hover-row transition-colors"><td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">&lt;TK爆款视频&gt;</td>
+<td class="px-6 py-5 font-medium"><div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700"><img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLIR_gG_HymrXzPK5U_IYxYxYvjbxbZ82JDCvbjRLIZes9ClT4s0iMHr9XLpgt9pEwPuIjC0UUyJXJVFnmMG1XvEYY8LRgwro6NQb0eIXwkvN4d3nnXUKa5qJZtvObnA05ZGLAZbt9RKY0hupmAT6Gjs7-87hR0UsHVptUtbfyxp0Bt0KJCjgeE1croXCW8HaXDY5ZkCW351BBNfQuTbrKAatxSCHBrR_I6G3o_biL-MXh13-hKZ1RDs4RCt-Q4hrms_HAxDabYrRO"/></div></td>
+<td class="px-6 py-5 text-gray-400 italic">“那个阻碍你月入一万美金的习惯...”</td>
+<td class="px-6 py-5"><div class="flex items-center gap-0.5 accent-text"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star_half</span></div></td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover-row transition-colors"><td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">&lt;TK爆款视频&gt;</td>
+<td class="px-6 py-5 font-medium"><div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700"><img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALJvTdi3YhE2ernwDqeTt1Z56QVapqAwLVXRRJ8VjGkbd55Q-bUdGsd3Jmm-_DnpbLHOhE0onMyRLcxBBSlRtbdG9j7WUl9pgHFmHhm1p75Mq2dsFVmhNDWr0h4mHrO2Q52OYvTwBEvjn0paSPgdkCSali9bwXqYvtYgKCXznL_t0Zi7aoKAxVKVyJ0FEzbRLTB58Rxei3TCGmROobUIAwyMIqYfjaA8A2PPLIHuNXRjwcAVqjjMUdSnJfS1aNd82yqEI91r07GJrj"/></div></td>
+<td class="px-6 py-5 text-gray-400 italic">“大多数 CEO 在凌晨 5 点前都会做这件事，而且不是喝咖啡。”</td>
+<td class="px-6 py-5"><div class="flex items-center gap-0.5 accent-text"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star_half</span></div></td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover-row transition-colors"><td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">&lt;TK爆款视频&gt;</td>
+<td class="px-6 py-5 font-medium"><div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700"><img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvzRucgS5gRPBsZ8tII0bLQsw9KWrkcVtehv0nx_Ih8jYm6RA5BGVgvzjs9oR8qx4fmrHrZe9crdQqb7m7w6-KUE7tzBZa-pcxIsv3cCM2stOmoZLSqnmutn4UstOxYhVIryE1xaeJUrQ86u7EIiNu5CKBezPbcj8uBbe7Na2KmcODK01lJV3zGZvUodbV6dvK64LsXZBqXaOAhZzoqnLvV2pzhflL07kp_tlLSs15GWjGYL7bIeiaP-upvVy-mPV9zF6-sJ03KEoG"/></div></td>
+<td class="px-6 py-5 text-gray-400 italic">“为什么我要退掉 2023 年最贵的手机。”</td>
+<td class="px-6 py-5"><div class="flex items-center gap-0.5 accent-text"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm">star</span></div></td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover-row transition-colors"><td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">&lt;TK爆款视频&gt;</td>
+<td class="px-6 py-5 font-medium"><div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700"><img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPbeOpXSjxTqpTz-wOWp58wRzkgPwkMUyoVL5Z0-VUJm4b9DAfUDaEDIVCMeZaDMMIU4__ItvPMjfFaSOuWW7UzT3q95bwTA0h6Wan1RkJHsr-1RNYiOuwpTCjRXrcMTqlNU8Tm8FAd69ZykHiL6YSEfD-V--ITTvftM6eJ342J8jmeZbVJIInNYTMj29CkOp9njgXBQCEvIlCChv7g-wv4kyJiNVVgR8bzfFSikjGsjJ6osCtq9ia2V86bDO7yysQry9E4xDEjsQU"/></div></td>
+<td class="px-6 py-5 text-gray-400 italic">“健身博主隐藏的关于腹肌的真相。”</td>
+<td class="px-6 py-5"><div class="flex items-center gap-0.5 accent-text"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span></div></td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover-row transition-colors"><td class="px-6 py-5 font-medium text-xs accent-text uppercase tracking-wider">&lt;TK爆款视频&gt;</td>
+<td class="px-6 py-5 font-medium"><div class="w-24 h-14 bg-gray-800 rounded overflow-hidden border border-gray-700"><img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0BHxPYwUR7FWdY3n38Xs3KVmzptfaAF7qIuc2FsPlQH5Kpix8_0qNgRbTx-9LFrBOa4oingF-M_wu84gA9BMWTznWTbZIfCj4Eo53MpLE6DoLlwS2IgDg8BCQTG1Qwz7WwVTGXiABkIaSLoz5S7y7m4K_0bsEr5BWjX3iQ08CqwP1_14psovWORZP-fK5HgcVX-tqlj_3Bmu0QvunH3BeuZs8_bemFfnrVnBxL-ryc8WLj1oEmu_ijx7jGuj73luKKnyvPmcOojB6"/></div></td>
+<td class="px-6 py-5 text-gray-400 italic">“如何以经济舱的价格坐头等舱。”</td>
+<td class="px-6 py-5"><div class="flex items-center gap-0.5 accent-text"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span><span class="material-symbols-outlined text-sm">star</span></div></td>
+<td class="px-6 py-5 text-right">
+<button class="px-4 py-2 rounded-md accent-bg text-[#1e1f24] font-bold text-xs uppercase tracking-tight hover:brightness-110 transition-all shadow-lg shadow-green-900/20">查看完整脚本</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div><div class="mt-6 flex flex-col sm:flex-row items-center gap-4 justify-center">
+<div class="text-sm text-gray-400 font-medium mr-4">
+    第 <span class="text-gray-200">1</span> / 3 页
+  </div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-md border border-gray-800 hover:bg-[#25262b] transition-colors flex items-center justify-center text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+<span class="sr-only">Previous</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 flex items-center justify-center rounded-md accent-bg text-[#1e1f24] font-bold text-sm shadow-lg shadow-green-900/20">1</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-md border border-gray-800 hover:bg-[#25262b] transition-colors text-sm text-gray-400 hover:text-white">2</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-md border border-gray-800 hover:bg-[#25262b] transition-colors text-sm text-gray-400 hover:text-white">3</button>
+</div>
+<button class="p-2 rounded-md border border-gray-800 hover:bg-[#25262b] transition-colors flex items-center justify-center text-gray-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+<span class="sr-only">Next</span>
+</button>
+</div>
+</div>
+</section>
+<!-- END: VideoAnalysisList -->
+<!-- BEGIN: Footer -->
+<footer class="pt-12 pb-6 text-center border-t border-gray-800">
+<p class="text-gray-500 text-sm">© 2023 AI 社媒分析引擎。所有洞察均基于当前趋势算法生成。</p>
+</footer>
+<!-- END: Footer -->
+</main>
+<!-- END: MainContainer -->
+</body></html>

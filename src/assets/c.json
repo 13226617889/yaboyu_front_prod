@@ -1,0 +1,47 @@
+[
+  {
+    "title": "第一步:模特图片",
+    "description": "",
+    "fields": [
+      {
+        "type": "input",
+        "label": "输出标识",
+        "prop": "name",
+        "placeholder": "输出标识",
+        "rules": [ { "required": true, "message": "标识是用于生成后存放的标记", "trigger": "blur" } ]
+      },
+      { "type": "paragraphs", "label": "分段素材", "prop": "paragraphMaterials" }
+    ]
+  },
+  {
+    "title": "第二步:输出配置",
+    "description": "",
+    "fields": [
+      {
+        "type": "input",
+        "label": "输出标识",
+        "prop": "name",
+        "placeholder": "输出标识",
+        "rules": [ { "required": true, "message": "标识是用于生成后存放的标记", "trigger": "blur" } ]
+      },
+      { "type": "paragraphs", "label": "分段素材", "prop": "paragraphMaterials" },
+      {
+        "type": "select",
+        "label": "分辨率",
+        "prop": "resolution",
+        "options": [
+          { "label": "720p", "value": "720p" },
+          { "label": "1080p", "value": "1080p" },
+          { "label": "2K", "value": "2k" },
+          { "label": "4K", "value": "4k" }
+        ]
+      },
+      {
+        "type": "select",
+        "label": "帧率",
+        "prop": "frameRate",
+        "options": [ { "label": "30", "value": "30" }, { "label": "25", "value": "25" }, { "label": "60", "value": "60" } ]
+      }
+    ]
+  }
+]

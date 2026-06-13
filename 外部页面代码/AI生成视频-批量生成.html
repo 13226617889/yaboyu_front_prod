@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#34c97a",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1e1f24",
+                        "text-main": "#e4e4e4",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <title>使用脚本生成视频</title>
+</head>
+
+<body class="bg-background-dark text-text-main font-display min-h-screen flex flex-col">
+    <header
+        class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4 flex items-center justify-between relative">
+        <div class="flex items-center gap-4">
+            <h1 class="text-xl font-bold tracking-tight text-primary">Ai生成视频</h1>
+        </div>
+        <div class="absolute top-4 right-6 flex items-center gap-2">
+            <span class="text-xs text-primary/60">AI 智能模式已开启</span>
+            <span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+        </div>
+    </header>
+    <main class="flex-1 max-w-4xl mx-auto w-full p-6 space-y-8">
+        <section class="space-y-4">
+            <div class="flex items-center justify-between px-2">
+                <div class="flex items-center gap-4">
+                    <h3 class="text-lg font-semibold flex items-center gap-2">批量导入数据</h3>
+                    <button
+                        class="text-xs text-primary/60 hover:text-primary flex items-center gap-1 transition-colors font-medium underline underline-offset-4">
+                        <span class="material-symbols-outlined text-sm">download</span> 下载Excel模版
+                    </button>
+                </div>
+                <span class="text-xs text-primary/40">支持 .xlsx, .xls 格式</span>
+            </div>
+            <div
+                class="bg-primary/5 border-2 border-dashed border-primary/20 rounded-2xl p-12 flex flex-col items-center justify-center gap-4 hover:border-primary/40 hover:bg-primary/10 transition-all cursor-pointer group">
+                <div
+                    class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-4xl">upload_file</span>
+                </div>
+                <div class="text-center">
+                    <p class="text-base font-semibold text-text-main">点击或拖拽 Excel 文件至此区域上传</p>
+                    <p class="text-sm text-primary/60 mt-1">上传表格以批量导入产品信息及对应的本地图片路径</p>
+                </div>
+            </div>
+            <section class="space-y-4 pt-4">
+                <div class="flex items-center justify-between px-2">
+                    <h3 class="text-lg font-semibold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-xl">rule</span>
+                        表格上传检查
+                    </h3>
+                    <span class="text-xs text-primary/40">检查结果仅供参考，请确保数据完整性</span>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-primary/10 bg-primary/5">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-primary/10 text-xs font-semibold uppercase tracking-wider text-primary/80">
+                                <th class="px-4 py-3 border-b border-primary/10">序号</th>
+                                <th class="px-4 py-3 border-b border-primary/10">提示词</th>
+                                <th class="px-4 py-3 border-b border-primary/10">图片文件</th>
+                                <th class="px-4 py-3 border-b border-primary/10">横竖屏</th>
+                                <th class="px-4 py-3 border-b border-primary/10">模型</th>
+                                <th class="px-4 py-3 border-b border-primary/10 text-center">次数</th>
+                                <th class="px-4 py-3 border-b border-primary/10">异常说明</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-primary/5">
+                            <tr class="hover:bg-primary/5 transition-colors">
+                                <td class="px-4 py-3">01</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">赛博朋克风格城市夜景...</td>
+                                <td class="px-4 py-3 text-primary/60">city_night_01.jpg</td>
+                                <td class="px-4 py-3">横屏</td>
+                                <td class="px-4 py-3">Ultra-HD v2</td>
+                                <td class="px-4 py-3 text-center">1</td>
+                                <td class="px-4 py-3 text-primary">正常</td>
+                            </tr>
+                            <tr class="hover:bg-primary/5 transition-colors bg-red-500/5">
+                                <td class="px-4 py-3">02</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">阳光下的向日葵花海</td>
+                                <td class="px-4 py-3 text-primary/60">sunflower.png</td>
+                                <td class="px-4 py-3">竖屏</td>
+                                <td class="px-4 py-3">Standard</td>
+                                <td class="px-4 py-3 text-center text-red-400 font-bold">10</td>
+                                <td class="px-4 py-3 text-red-400">参数格式不对</td>
+                            </tr>
+                            <tr class="hover:bg-primary/5 transition-colors">
+                                <td class="px-4 py-3">03</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">极简主义室内设计</td>
+                                <td class="px-4 py-3 text-red-400/80 italic">未找到文件</td>
+                                <td class="px-4 py-3">1:1</td>
+                                <td class="px-4 py-3">Ultra-HD v2</td>
+                                <td class="px-4 py-3 text-center">1</td>
+                                <td class="px-4 py-3 text-orange-400">图片格式不符</td>
+                            </tr>
+                            <tr class="hover:bg-primary/5 transition-colors">
+                                <td class="px-4 py-3">04</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">Cyberpunk neon city street at night</td>
+                                <td class="px-4 py-3 text-primary/60">neon_04.webp</td>
+                                <td class="px-4 py-3">横屏</td>
+                                <td class="px-4 py-3">Ultra-HD v2</td>
+                                <td class="px-4 py-3 text-center">5</td>
+                                <td class="px-4 py-3 text-orange-400">图片格式不符合</td>
+                            </tr>
+                            <tr class="hover:bg-primary/5 transition-colors">
+                                <td class="px-4 py-3">05</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">Zen garden with stone bridge</td>
+                                <td class="px-4 py-3 text-red-400/80 italic">missing_file.jpg</td>
+                                <td class="px-4 py-3">4:3</td>
+                                <td class="px-4 py-3">Standard</td>
+                                <td class="px-4 py-3 text-center">1</td>
+                                <td class="px-4 py-3 text-orange-400">本地路径未找到对应文件</td>
+                            </tr>
+                            <tr class="hover:bg-primary/5 transition-colors bg-red-500/5">
+                                <td class="px-4 py-3">06</td>
+                                <td class="px-4 py-3 max-w-[150px] truncate">Future laboratory with robots</td>
+                                <td class="px-4 py-3 text-primary/60">lab_v1.png</td>
+                                <td class="px-4 py-3">横屏</td>
+                                <td class="px-4 py-3">Pro</td>
+                                <td class="px-4 py-3 text-center text-red-400 font-bold">100</td>
+                                <td class="px-4 py-3 text-red-400"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="sticky bottom-0 bg-background-dark/95 border-t border-primary/20 p-6 backdrop-blur-xl">
+        <div class="max-w-4xl mx-auto flex flex-col lg:flex-row items-center gap-4 lg:gap-6">
+            <div class="flex flex-wrap items-center justify-end gap-3 w-full">
+                <button
+                    class="sm:flex-none px-8 py-3.5 bg-primary text-background-dark font-bold rounded-xl text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-[0_0_20px_rgba(52,201,122,0.3)]">
+                    <span class="material-symbols-outlined text-xl">rocket_launch</span> 立即生成成片
+                </button>
+            </div>
+        </div>
+    </footer>
+    <!-- Preview Script Modal -->
+
+
+</body>
+
+</html>

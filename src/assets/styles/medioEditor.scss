@@ -1,0 +1,1226 @@
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: rgba(7, 7, 9, 1);
+}
+
+.top-containers {
+    display: grid;
+    grid-template-columns: 3.2fr 1fr 1fr;
+    gap: 10px;
+    height: 45%;
+    padding: 10px;
+    transition: height 0.1s ease;
+}
+
+.bottom-container {
+    position: relative;
+    height: 55%;
+    background-color: #f5f5f5;
+    margin: 0 10px 10px 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: height 0.1s ease;
+    background-color: rgba(27, 27, 28, 1);
+    color: white;
+}
+
+.container {
+    position: relative;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    min-height: 100px;
+    min-width: 100px;
+    overflow: hidden;
+    background-color: rgba(27, 27, 28, 1);
+    color: white;
+}
+
+.content {
+    padding: 10px;
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.resize-handle {
+    position: absolute;
+    background-color: #ddd;
+    z-index: 10;
+
+    &.right {
+        cursor: ew-resize;
+        width: 5px;
+        height: 100%;
+        background: transparent;
+        right: 0;
+        top: 0;
+    }
+
+    &.bottom {
+        cursor: ns-resize;
+        height: 5px;
+        width: 100%;
+        bottom: 0;
+        left: 0;
+    }
+
+    &.top {
+        cursor: ns-resize;
+        height: 15px;
+        width: 100%;
+        top: 0;
+        left: 0;
+        background-color: rgba(27, 27, 28, 1);
+        cursor: resize;
+    }
+}
+
+.container-header {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+    background-color: rgba(41, 41, 45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-icon {
+    font-size: 16px;
+}
+
+.params-container {
+    height: calc(100% - 83px - 20px);
+    /* 减去标题高度和导出按钮容器高度 */
+    width: 100%;
+    overflow-y: auto;
+    background-color: rgba(20, 20, 22, 0.9);
+
+    /* 添加滚动条样式 */
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(30, 30, 32, 0.5);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(80, 80, 85, 0.7);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 100, 105, 0.8);
+    }
+}
+
+.param-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 15px; // 从12px增加到14px，增加行高
+    border-bottom: 1px solid rgba(40, 40, 42, 0.5);
+}
+
+.param-name {
+    color: #aaa;
+    font-size: 16px; // 从14px增大到16px
+}
+
+.param-value {
+    color: #fff;
+    font-size: 16px; // 从14px增大到16px
+    font-weight: 500; // 添加字体粗细以增强可读性
+}
+
+.preview-container {
+    height: calc(100% - 33px);
+    /* 减去标题高度 */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a1a1a;
+}
+
+.video-player {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #000;
+}
+
+.empty-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.preview-tip {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+}
+
+.preview-description {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.generate-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bottom-nav {
+    display: flex;
+    border-bottom: 1px solid #333;
+    background-color: transparent;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #aaa;
+    font-size: 16px;
+
+    .el-icon {
+        margin-right: 8px;
+        font-size: 18px;
+    }
+
+    &:hover {
+        color: #fff;
+        background-color: rgba(45, 45, 48, 1);
+    }
+
+    &.active {
+        color: #409EFF;
+        border-bottom: 2px solid #409EFF;
+        background-color: rgba(40, 40, 45, 1);
+    }
+}
+
+.tab-content {
+    height: calc(100% - 45px);
+    overflow-y: auto;
+}
+
+.track-header {
+    display: flex;
+}
+
+.tab-pane {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-title {
+    font-size: 18px;
+    font-weight: 500;
+    padding: 12px 15px;
+    border-bottom: 1px solid #333;
+}
+
+.tab-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+// 轨道相关样式
+.track-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.track-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 15px;
+    border-bottom: 1px solid #333;
+    background-color: rgba(64, 158, 255, 0.1);
+    border: 1px solid rgba(64, 158, 255, 0.2);
+    box-sizing: border-box;
+}
+
+.main-track .track-header {
+    min-height: 160px;
+    height: 160px;
+    max-height: 160px;
+    background-color: rgba(64, 158, 255, 0.4);
+}
+
+// 为其他轨道设置固定高度
+.overlay-track .track-header {
+    min-height: 76px;
+    height: 76px;
+    max-height: 76px;
+
+    .track-title {
+        font-size: 14px;
+    }
+
+    .clip-name {
+        color: #aaa9a9;
+        font-size: 14px;
+    }
+}
+
+.music-track .track-header {
+    min-height: 140px;
+    height: 140px;
+    max-height: 140px;
+
+    .track-title {
+        font-size: 14px;
+    }
+
+    .clip-name {
+        color: #aaa9a9;
+        font-size: 14px;
+    }
+
+    :deep() .el-button {
+        padding: 0px !important;
+    }
+}
+
+.track-title {
+    font-size: 20px;
+    min-width: 140px;
+    font-weight: 500;
+    color: #e0e0e0;
+    margin-right: 20px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.track-controls {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 0 10px;
+    height: 100%;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(30, 30, 32, 0.5);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(80, 80, 85, 0.7);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 100, 105, 0.8);
+    }
+}
+
+// 添加 main-track-controls 的样式
+.main-track-controls {
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+
+    // 滚动条样式
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(30, 30, 32, 0.5);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(80, 80, 85, 0.7);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 100, 105, 0.8);
+    }
+
+    // 确保内部元素可以水平排列并滚动
+    .clips-container {
+        display: inline-flex;
+        min-width: min-content;
+    }
+
+    // 添加条件类，只有在没有选中片段时才显示指针光标
+    &.no-clips-selected {
+        cursor: pointer;
+    }
+}
+
+
+.empty-track-tip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: #aaa;
+    font-size: 14px;
+
+    .el-icon {
+        margin-right: 8px;
+        font-size: 20px;
+    }
+}
+
+.clips-container {
+    display: flex;
+    gap: 15px;
+    padding: 10px 0;
+    min-width: 120px;
+    text-align: center;
+}
+
+.clip-card {
+    width: 120px;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    &.active {
+        border-color: #409EFF;
+        box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.3);
+    }
+
+    .clip-thumbnail {
+        width: 120px;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        flex-shrink: 0;
+    }
+
+    .clip-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .clip-name {
+        font-size: 16px;
+        color: #fff;
+    }
+
+    .clip-duration {
+        font-size: 14px;
+        color: #ccc;
+    }
+}
+
+.main-clip-card {
+    flex-direction: column !important;
+    width: 120px;
+    height: auto;
+
+
+
+    .clip-thumbnail {
+        width: 100%;
+        height: 80px;
+    }
+
+    .clip-info {
+        width: 100%;
+        height: auto;
+        min-height: 40px;
+    }
+
+    .clip-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        padding: 0 5px;
+    }
+}
+
+// 主轨道卡片样式
+.clip-card.main-clip-card {
+    position: relative;
+
+    .clip-thumbnail {
+        position: relative;
+
+        .clip-delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            opacity: 0;
+            transition: opacity 0.1s;
+            z-index: 10;
+        }
+
+        .clip-settings-btn {
+            position: absolute;
+            top: 5px;
+            right: 40px;
+            opacity: 0;
+            transition: opacity 0.1s;
+            z-index: 10;
+        }
+
+        .clip-settings-btn-three {
+            right: 76px;
+        }
+
+        .clip-type-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            transition: opacity 0.1s;
+            z-index: 2;
+        }
+    }
+
+    &:hover {
+
+        .clip-delete-btn,
+        .clip-settings-btn {
+            opacity: 1;
+        }
+
+        .clip-type-badge {
+            opacity: 0;
+        }
+    }
+}
+
+.track-rqs {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
+    justify-content: center;
+}
+
+.overlay-tracks-container {
+    overflow-y: auto;
+    /* 移除固定的底部内边距，改为动态计算 */
+}
+
+.main-track {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin-bottom: 0;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+    max-height: 160px;
+    min-height: 160px;
+    height: 160px;
+    /* 添加背景色，防止内容透明 */
+    background-color: #1a1a1a;
+
+    .empty-track-tip {
+        font-size: 16px;
+    }
+
+    .track-container {
+        overflow: none;
+    }
+}
+
+.main-track .track-controls .track-controls {
+    padding: 0 !important;
+}
+
+.overlay-tracks-container .track-controls {
+    background-color: rgba(110, 161, 149, 0.315);
+}
+
+.export-button-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background-color: rgba(20, 20, 22, 0.9);
+    border-top: 1px solid rgba(40, 40, 42, 0.5);
+    display: flex;
+    justify-content: center;
+}
+
+.export-button {
+    width: 100%;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.export-icon {
+    margin-right: 8px;
+}
+
+.clip-type-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.clip-thumbnail {
+    width: 120px;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 8px;
+    margin-right: 4px;
+    /* 添加相对定位，使标签可以相对于缩略图定位 */
+
+    // 添加文件夹样式
+    .folder-style {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #3a3a3a;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        border-top-right-radius: 16px;
+        z-index: -1;
+
+        /* 文件夹顶部标签 */
+        .folder-tab {
+            position: absolute;
+            top: 0;
+            left: 15%;
+            width: 30%;
+            height: 36px;
+            background-color: #4a4a4a;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* 文件夹内部阴影效果 */
+        &:after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 5%;
+            width: 90%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    }
+}
+
+.track-title-info {
+    font-size: 14px;
+    color: rgb(180, 180, 180)
+}
+
+// 卡片之间的加号按钮样式
+.add-clip-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    max-width: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    border-radius: 50%;
+    background-color: #af5050;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: all 0.3s;
+    position: relative;
+
+    span {
+        position: absolute;
+        top: 42px;
+        font-size: 12px;
+        color: #999;
+    }
+
+    &:hover {
+        background-color: #409EFF;
+        color: white;
+    }
+
+    .el-icon {
+        font-size: 16px;
+    }
+}
+
+// 弹窗内容样式
+.add-clip-dialog-content {
+    .dialog-section {
+        margin-bottom: 20px;
+
+        h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+
+    .available-clips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        max-height: 300px;
+        overflow-y: auto;
+
+        .available-clip-item {
+            width: 120px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &:hover {
+                border-color: #409EFF;
+                box-shadow: 0 0 8px rgba(64, 158, 255, 0.2);
+            }
+
+            &.selected {
+                border-color: #409EFF;
+                box-shadow: 0 0 8px rgba(64, 158, 255, 0.4);
+            }
+
+            .clip-thumbnail {
+                height: 80px;
+                background-size: cover;
+                background-position: center;
+                background-color: #f5f5f5;
+            }
+
+            .clip-name {
+                padding: 8px;
+                font-size: 12px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .no-clips-message {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            color: #909399;
+        }
+    }
+}
+
+// 调整clips-container样式以适应新的布局
+.clips-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+// 转场弹窗样式
+.add-clip-dialog-content {
+    .dialog-class {
+        margin-bottom: 20px;
+
+        .category-tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+
+            .category-tab {
+                padding: 10px 15px;
+                cursor: pointer;
+                margin-right: 10px;
+                border-bottom: 2px solid transparent;
+
+                &:hover {
+                    color: #409EFF;
+                }
+
+                &.active {
+                    color: #409EFF;
+                    border-bottom-color: #409EFF;
+                }
+            }
+        }
+    }
+
+    .dialog-section {
+        .available-clips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+
+            .available-clip-item {
+                width: 120px;
+                border: 1px solid #e0e0e0;
+                border-radius: 4px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: all 0.3s;
+
+                &:hover {
+                    border-color: #409EFF;
+                    box-shadow: 0 0 8px rgba(64, 158, 255, 0.2);
+                }
+
+                &.selected {
+                    border-color: #409EFF;
+                    box-shadow: 0 0 8px rgba(64, 158, 255, 0.4);
+                }
+
+                .clip-thumbnail {
+                    height: 80px;
+                    background-size: cover;
+                    background-position: center;
+                    background-color: #f5f5f5;
+                }
+
+                .clip-name {
+                    padding: 8px;
+                    font-size: 12px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    text-align: center;
+                }
+            }
+
+            .no-clips-message {
+                width: 100%;
+                padding: 20px;
+                text-align: center;
+                color: #909399;
+            }
+        }
+    }
+}
+
+// 主轨道中显示转场效果的样式
+.clip-card {
+    position: relative;
+
+    &.has-transition:after {
+        content: "";
+        position: absolute;
+        right: -10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        background-color: #409EFF;
+        border-radius: 50%;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>');
+        background-size: 12px;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 1;
+    }
+}
+
+.transition-thumbnail {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.transition-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 2px 4px;
+    font-size: 10px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+
+
+/* 自定义滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(144, 147, 153, 0.3);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(144, 147, 153, 0.5);
+}
+
+/* 针对特定容器的滚动条样式 */
+.clips-container::-webkit-scrollbar,
+.available-clips::-webkit-scrollbar,
+.track-controls::-webkit-scrollbar,
+.params-container::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.clips-container::-webkit-scrollbar-thumb,
+.available-clips::-webkit-scrollbar-thumb,
+.track-controls::-webkit-scrollbar-thumb,
+.params-container::-webkit-scrollbar-thumb {
+    background: rgba(64, 158, 255, 0.3);
+    border-radius: 3px;
+}
+
+.clips-container::-webkit-scrollbar-thumb:hover,
+.available-clips::-webkit-scrollbar-thumb:hover,
+.track-controls::-webkit-scrollbar-thumb:hover,
+.params-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(64, 158, 255, 0.5);
+}
+
+// 确保类型标签在文件夹上方显示
+.clip-type-badge {
+    z-index: 2;
+}
+
+.overlay-tracks-container .overlay-track-controls {
+    background-color: rgba(110, 161, 149, 0.158);
+    border-radius: 4px;
+}
+
+.overlay-tracks-container .effect-track-controls {
+    background-color: rgba(162, 80, 225, 0.158);
+    border-radius: 4px;
+}
+
+// 添加全局叠加轨道和特效轨道的设置和删除按钮样式
+.overlay-clip-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.overlay-clip-delete-btn,
+.effect-clip-delete-btn {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    z-index: 10;
+}
+
+.overlay-clip-settings-btn,
+.effect-clip-settings-btn {
+    position: absolute;
+    right: 40px;
+    top: 12px;
+    z-index: 10;
+}
+
+.overlay-clip-card {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 12px 15px;
+    border-radius: 4px;
+    height: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    &.active {
+        border-color: #409EFF;
+        box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.3);
+    }
+
+    .clip-info {
+        flex: 1;
+    }
+}
+
+.music-track {
+    margin-top: 10px;
+    position: relative;
+    box-sizing: border-box;
+    max-height: 140px;
+    min-height: 140px;
+    height: 140px;
+
+    .track-title-header {
+        font-size: 12px;
+    }
+
+    .track-title-info {
+        font-size: 10px;
+    }
+
+    .music-container {
+        width: 100%;
+        height: 40px;
+        position: relative;
+        box-sizing: border-box;
+    }
+
+    .music-delete-btn {
+        position: absolute;
+        right: 10px;
+        z-index: 10;
+    }
+
+    .music-card.text-only {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 12px 15px;
+        border-radius: 4px;
+        height: 100%;
+        box-sizing: border-box;
+
+        .music-info {
+            flex: 1;
+
+            .music-name {
+                font-weight: bold;
+                color: white;
+                font-size: 11px;
+            }
+        }
+    }
+}
+
+// 修改叠加轨道的样式
+.overlay-track {
+    max-height: 76px;
+    min-height: 76px;
+    height: 76px;
+}
+
+.clip-name {
+    color: white;
+}
+
+.dialog-section .clip-name {
+    color: black;
+}
+
+.music-settings-btn {
+    position: absolute;
+    right: 40px;
+}
+
+
+/* 添加多音频轨道样式 */
+.audio-tracks-list {
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.audio-volume-display {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+.music-container {
+    display: flex;
+    align-items: center;
+}
+
+.music-card {
+    flex: 1;
+    background-color: rgba(50, 50, 55, 0.8);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-left: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.active {
+        background-color: rgba(64, 158, 255, 0.3);
+        border: 1px solid #409EFF;
+    }
+
+    &:hover {
+        background-color: rgba(64, 158, 255, 0.2);
+    }
+}
+
+.audio-tracks-list {
+    max-height: calc(100%); // 留出一些空间给轨道标题
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px; // 为滚动条留出空间
+
+    // 自定义滚动条样式
+    &::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: rgba(40, 40, 40, 0.5);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(100, 100, 100, 0.7);
+        border-radius: 3px;
+
+        &:hover {
+            background: rgba(120, 120, 120, 0.8);
+        }
+    }
+}
+
+// 确保音频轨道容器样式正确
+.music-track-controls {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.music-container {
+    width: 100%;
+
+    // 确保最后一个容器底部有足够空间
+    &:last-child {
+        margin-bottom: 15px !important;
+    }
+}
+
+
+.no-music-selected {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.param-drawer-content {
+    padding: 0 20px;
+
+    .param-section {
+        margin-bottom: 30px;
+    }
+
+    .param-item {
+        margin-bottom: 20px;
+
+        .param-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: white;
+            min-width: 100px;
+        }
+    }
+
+    .param-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+}
+
+/* 添加音色选项样式 */
+:deep(.timbre-option) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    .play-timbre-btn {
+        margin-left: 10px;
+        padding: 4px;
+        font-size: 12px;
+    }
+}
+
+/* 修改轨道样式，添加可点击效果 */
+.track-container {
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: rgba(64, 158, 255, 0.1);
+    }
+}
+
+.timbre-option:hover {
+    background: #cdc9c9 !important;
+    color: #0080ff;
+}

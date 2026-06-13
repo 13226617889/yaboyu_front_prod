@@ -1,0 +1,55 @@
+{
+    "123":{
+        "insight_report": {
+            "sample_size": "1",
+            "core_conversion_logic": "靠标注明确时间地点的模糊文案搭配第一视角实拍反常街头场景制造猎奇悬念获取高流量停留，无明确带货转化动作"
+        },
+        "winning_tactics": {
+            "best_hook": "制造悬念，用带时间地点的模糊文案+第一视角实拍反常场景，原因：契合用户猎奇心理，模糊信息留足想象空间，能快速抓住用户停留欲，提升5秒完播率",
+            "best_proof": "本次样本无带货产品及自证环节，未统计到有效高频自证战术"
+        }
+    },
+    "master_template": {
+        "global_settings": {
+            "video_pace": "开头钩子紧凑抓眼，后续内容平缓原生，无快速跳剪"
+        },
+        "visual_style": "原生第一视角街头实拍，无过度滤镜包装，保留真实感，强化悬念吸引力"
+    },
+    "timeline_framework": [
+        {
+            "stage": "黄金钩子",
+            "duration_suggestion": "0-5秒",
+            "purpose": "制造猎奇悬念，抓住用户好奇心，提升5秒完播率",
+            "copywriting_formula": "{城市/具体区域}现状 {具体拍摄日期}",
+            "visual_formula": "第一视角沿街向前移动拍摄，实拍反常/容易引发联想的街头场景"
+        },
+        {
+            "stage": "痛点放大",
+            "duration_suggestion": "本次样本无此阶段，延伸带货可设置为5-13秒",
+            "purpose": "本次样本无此阶段，延伸带货为放大目标用户痛点，唤醒消费需求",
+            "copywriting_formula": "无有效可复用公式，需结合带货品类调整",
+            "visual_formula": "无有效可复用公式，需结合内容定位调整"
+        },
+        {
+            "stage": "解药登场",
+            "duration_suggestion": "本次样本无此阶段，无有效参考",
+            "purpose": "本次样本无此阶段，延伸带货为推出对应产品解决痛点",
+            "copywriting_formula": "无有效可复用公式",
+            "visual_formula": "无有效可复用公式"
+        },
+        {
+            "stage": "卖点自证",
+            "duration_suggestion": "本次样本无此阶段，无有效参考",
+            "purpose": "本次样本无此阶段，延伸带货为证明产品价值，建立用户信任",
+            "copywriting_formula": "无有效可复用公式",
+            "visual_formula": "无有效可复用公式"
+        },
+        {
+            "stage": "逼单转化",
+            "duration_suggestion": "本次样本无此阶段，无有效参考",
+            "purpose": "本次样本无此阶段，延伸带货为催促用户完成下单动作",
+            "copywriting_formula": "无有效可复用公式",
+            "visual_formula": "无有效可复用公式"
+        }
+    ]
+}

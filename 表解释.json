@@ -1,0 +1,15 @@
+{
+	id: null,
+	filename: text,			 			// varchar 文件名
+	material_type: "视频" ,  			// varchar 素材类型
+	tag:"标识",							// varchar 标签
+	templates: ""						// varchar 走过什么模版
+	width: "",							// int 素材宽高 默认值:0
+	height:"",							// int 素材宽高 默认值:0
+	create_time:"2024-04-05 16:00",		// varchar 素材创建时间
+	material_time: 200,					// float 以秒为单位
+	url: "",							// text 素材对象存储地址
+	user_unique: "用户唯一值",			// varchar 用户唯一值
+	cover_url: ""						// text 素材对象封面存储地址[视频才有] 默认值为空，
+	
+}
